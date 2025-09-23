@@ -11,21 +11,6 @@ class Aluno{
         this.quantidadeDePraticas = 0;
     }
 
-    registraConclusaoDeAula() {
-        this.quantidadeDePraticas += 5;
-        if(this.quantidadeDePraticas == 5) {
-            this.nivelDeHabilidade = 1;
-            this.quantidadeDeAulas = 1;
-        } else if (this.quantidadeDePraticas == 10) {
-            this.nivelDeHabilidade = 2;
-            this.quantidadeDeAulas = 2;
-        }   else if (this.quantidadeDePraticas == 15) {
-            this.nivelDeHabilidade = 3;
-            this.quantidadeDeAulas = 3;
-        }
-        console.log("Aula registrada com sucesso!");
-    }
-
     mostraProgresso() {
         switch(this.nivelDeHabilidade) {
             case 1:
@@ -56,24 +41,41 @@ class Aluno{
     }
 }
 
+class Instrutor{
+    registraConclusaoDeAula(aluno) {
+        aluno.quantidadeDePraticas += 5;
+        aluno.quantidadeDeAulas++; 
+        if(aluno.quantidadeDePraticas == 5) {
+            aluno.nivelDeHabilidade = 1;           
+        } else if (aluno.quantidadeDePraticas == 10) {
+            aluno.nivelDeHabilidade = 2;          
+        }   else if (aluno.quantidadeDePraticas == 15) {
+            aluno.nivelDeHabilidade = 3;
+        }
+        console.log(`Aula registrada com sucesso para o(a) aluno(a) ${aluno.nome}!`);
+    }
+}
+
+
 let aluno1 = new Aluno("Pedro");
 let aluno2 = new Aluno("Bia");
 let aluno3 = new Aluno("José");
 
+let instrutor = new Instrutor();
 
 console.log("\n----------------------------------------------------------------------");
 console.log("                  Dirigir Bem - Escola de Direção                     ");
 console.log("           Bem vindos ao acompanhamento de evolução de Alunos         ");
 console.log("----------------------------------------------------------------------");
 
-aluno1.registraConclusaoDeAula();
+instrutor.registraConclusaoDeAula(aluno1);
 aluno1.mostraProgresso();
 
-aluno2.registraConclusaoDeAula();
-aluno2.registraConclusaoDeAula();
+instrutor.registraConclusaoDeAula(aluno2);
+instrutor.registraConclusaoDeAula(aluno2);
 aluno2.mostraProgresso();
 
-aluno3.registraConclusaoDeAula();
-aluno3.registraConclusaoDeAula();
-aluno3.registraConclusaoDeAula();
+instrutor.registraConclusaoDeAula(aluno3);
+instrutor.registraConclusaoDeAula(aluno3);
+instrutor.registraConclusaoDeAula(aluno3);
 aluno3.mostraProgresso();
